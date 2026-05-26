@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expected_CTC__c</fullName>
+    <description>Candidate&apos;s expected annual cost to company (CTC) in local currency for salary negotiation and budget planning purposes.</description>
+    <inlineHelpText>Enter the candidate&apos;s expected annual salary in local currency (e.g., INR, USD).</inlineHelpText>
+    <label>Expected CTC</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

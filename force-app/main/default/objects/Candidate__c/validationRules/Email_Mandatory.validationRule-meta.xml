@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Mandatory</fullName>
+    <active>true</active>
+    <description>Ensures that the Email field is populated on every Candidate record before it can be saved.</description>
+    <errorConditionFormula>ISBLANK(Email__c)</errorConditionFormula>
+    <errorMessage>Email is required. Please enter a valid email address for this Candidate.</errorMessage>
+</ValidationRule>

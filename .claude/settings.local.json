@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\DELL\\\\Desktop\\\\Claude Practical\\\\EmployeeOnboardingManagement\\\\standard-template\" -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "Bash(sf project *)",
+      "Bash(Select-String -Pattern \"file|source|metadata\")",
+      "Bash(Rename-Item *)",
+      "Bash(sf org *)",
+      "PowerShell(sf project *)",
+      "Bash(sf --version)",
+      "Bash(Get-ChildItem *)",
+      "Bash(sf data *)",
+      "Bash(claude mcp *)",
+      "mcp__Salesforce__deploy_metadata"
+    ]
+  }
+}

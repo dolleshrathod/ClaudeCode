@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <label>Demo Object</label>
+    <pluralLabel>Demo Objects</pluralLabel>
+    <description>Demo object for testing and development purposes.</description>
+
+    <nameField>
+        <label>Demo Object Name</label>
+        <displayFormat>DEMO-{0000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+<enableDivisions>false</enableDivisions>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+
+    <sharingModel>ReadWrite</sharingModel>
+    <externalSharingModel>Private</externalSharingModel>
+
+    <deploymentStatus>Deployed</deploymentStatus>
+
+    <listViews>
+        <fullName>All_Demo_Objects</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All Demo Objects</label>
+        <columns>NAME</columns>
+        <columns>CREATED_DATE</columns>
+        <columns>LAST_UPDATE</columns>
+    </listViews>
+
+    <searchLayouts>
+        <searchResultsAdditionalFields>CREATED_DATE</searchResultsAdditionalFields>
+    </searchLayouts>
+
+</CustomObject>

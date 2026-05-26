@@ -1,0 +1,11 @@
+Candidate__c,Job_Position__c,Application_Stage__c,Applied_Date__c,Rejection_Reason__c,Recruiter_Notes__c
+John Smith,Senior Software Engineer,Screening,2026-04-15,,Strong technical background in cloud technologies
+Sarah Johnson,Marketing Manager,Interviewing,2026-04-10,,Excellent communication skills and marketing experience
+Michael Chen,Data Analyst,Offered,2026-04-05,,Great analytical skills and SQL expertise
+Emily Davis,HR Business Partner,Hired,2026-03-28,,Perfect cultural fit with strong HR background
+Robert Wilson,Product Manager,Screening,2026-04-20,,Good product sense but limited PM experience
+Jennifer Martinez,Sales Executive,Interviewing,2026-04-12,,Impressive sales track record
+David Anderson,DevOps Engineer,Rejected,2026-04-01,Not enough experience with Kubernetes,Good candidate but lacks specific tech stack
+Lisa Thompson,UX Designer,Applied,2026-03-25,,Excellent portfolio but position on hold
+James Garcia,Financial Analyst,Screening,2026-04-18,,Strong finance fundamentals
+Maria Rodriguez,Customer Success Manager,Interviewing,2026-04-08,,Outstanding customer management experience

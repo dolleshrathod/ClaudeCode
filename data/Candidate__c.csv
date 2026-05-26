@@ -1,0 +1,11 @@
+Name,Email__c,Phone__c,Experience__c,Status__c,Source__c,Sub_Source__c,Candidate_Score__c,LinkedIn_URL__c,Expected_CTC__c
+John Smith,john.smith@email.com,+1-555-0101,5,In Review,Job Portal,LinkedIn,85,https://linkedin.com/in/johnsmith,75000
+Sarah Johnson,sarah.johnson@email.com,+1-555-0102,8,Interview Scheduled,Referral,Employee Referral,92,https://linkedin.com/in/sarahjohnson,95000
+Michael Chen,michael.chen@email.com,+1-555-0103,3,Offered,Job Portal,Indeed,78,https://linkedin.com/in/michaelchen,60000
+Emily Davis,emily.davis@email.com,+1-555-0104,10,Hired,LinkedIn,Company Website,88,https://linkedin.com/in/emilydavis,110000
+Robert Wilson,robert.wilson@email.com,+1-555-0105,4,In Review,Campus Drive,University Fair,72,https://linkedin.com/in/robertwilson,65000
+Jennifer Martinez,jennifer.martinez@email.com,+1-555-0106,7,Interview Scheduled,Job Portal,LinkedIn,89,https://linkedin.com/in/jennifermartinez,85000
+David Anderson,david.anderson@email.com,+1-555-0107,6,Rejected,Referral,Employee Referral,81,https://linkedin.com/in/davidanderson,78000
+Lisa Thompson,lisa.thompson@email.com,+1-555-0108,9,Interview Scheduled,Company Website,Company Website,94,https://linkedin.com/in/lisathompson,105000
+James Garcia,james.garcia@email.com,+1-555-0109,2,New,Job Portal,Monster,68,https://linkedin.com/in/jamesgarcia,55000
+Maria Rodriguez,maria.rodriguez@email.com,+1-555-0110,12,Interview Scheduled,LinkedIn,Executive Search,96,https://linkedin.com/in/mariarodriguez,130000

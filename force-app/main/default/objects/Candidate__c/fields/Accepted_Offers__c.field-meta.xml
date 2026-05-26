@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accepted_Offers__c</fullName>
+    <description>Count of Offer records with Status = Accepted for this candidate. Used by validation rule to enforce that a candidate cannot be Hired without an accepted offer.</description>
+    <inlineHelpText>Automatically calculated count of accepted offers for this candidate.</inlineHelpText>
+    <label>Accepted Offers</label>
+    <summaryFilterItems>
+        <field>Offer__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Accepted</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Offer__c.Candidate__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

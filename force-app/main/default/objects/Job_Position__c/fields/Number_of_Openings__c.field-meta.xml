@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Openings__c</fullName>
+    <description>Total number of positions available for this job requisition to track hiring volume and capacity planning.</description>
+    <inlineHelpText>Enter the number of open positions for this job (e.g., 1, 5, 10).</inlineHelpText>
+    <externalId>false</externalId>
+    <label>Number of Openings</label>
+    <precision>3</precision>
+    <required>true</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

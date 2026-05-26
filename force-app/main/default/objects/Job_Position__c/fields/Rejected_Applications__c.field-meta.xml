@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rejected_Applications__c</fullName>
+    <description>Count of applications that were rejected to track rejection rates and improve candidate quality analysis.</description>
+    <inlineHelpText>Automatically calculated count of rejected applications for this position.</inlineHelpText>
+    <externalId>false</externalId>
+    <label>Rejected Applications</label>
+    <summaryFilterItems>
+        <field>Application__c.Application_Stage__c</field>
+        <operation>equals</operation>
+        <value>Rejected</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Application__c.Job_Position__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

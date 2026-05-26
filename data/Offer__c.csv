@@ -1,0 +1,11 @@
+Candidate__c,Job_Position__c,Salary__c,Status__c
+John Smith,Senior Software Engineer,118000,Extended
+Sarah Johnson,Marketing Manager,92000,Extended
+Michael Chen,Data Analyst,73000,Accepted
+Emily Davis,HR Business Partner,83000,Accepted
+Robert Wilson,Product Manager,108000,Draft
+Jennifer Martinez,Sales Executive,68000,Extended
+David Anderson,DevOps Engineer,98000,Declined
+Lisa Thompson,UX Designer,78000,Draft
+James Garcia,Financial Analyst,70000,Draft
+Maria Rodriguez,Customer Success Manager,66000,Extended

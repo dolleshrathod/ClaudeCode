@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active__c</fullName>
+    <label>Active</label>
+    <description>Indicates whether the Job Position is currently active or inactive.</description>
+    <inlineHelpText>Select Active if this position is open and accepting applications. Select Inactive to close the position.</inlineHelpText>
+    <type>Picklist</type>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Active</fullName>
+                <label>Active</label>
+                <default>true</default>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <label>Inactive</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

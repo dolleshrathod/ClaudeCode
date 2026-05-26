@@ -1,0 +1,11 @@
+Name,Department__c,Number_of_Openings__c,Status__c,Hiring_Manager__c,Job_Description__c,Budget__c,Min_Experience__c
+Senior Software Engineer,Engineering,2,Open,John Manager,"Develop scalable cloud applications using modern frameworks. Lead technical architecture decisions.",120000,5
+Marketing Manager,Marketing,1,Open,Sarah Director,"Drive marketing strategy and brand initiatives. Manage marketing team and campaigns.",95000,7
+Data Analyst,Analytics,3,Open,Michael VP,"Analyze business data and provide insights. Create dashboards and reports.",75000,3
+HR Business Partner,Human Resources,1,Open,Emily CHRO,"Partner with business leaders on talent strategy. Drive employee engagement initiatives.",85000,6
+Product Manager,Product,2,Open,Robert CPO,"Define product roadmap and strategy. Work with cross-functional teams.",110000,5
+Sales Executive,Sales,4,Open,Jennifer SVP,"Drive revenue growth through new customer acquisition. Build client relationships.",70000,4
+DevOps Engineer,Engineering,2,Closed,David CTO,"Manage CI/CD pipelines and infrastructure. Ensure system reliability.",100000,4
+UX Designer,Design,1,On Hold,Lisa Head,"Create user-centered designs. Conduct user research and testing.",80000,3
+Financial Analyst,Finance,2,Open,James CFO,"Perform financial modeling and analysis. Support strategic planning.",72000,2
+Customer Success Manager,Customer Success,3,Open,Maria VP,"Ensure customer satisfaction and retention. Drive product adoption.",68000,3

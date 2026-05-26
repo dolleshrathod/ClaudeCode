@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Candidate_Score__c</fullName>
+    <description>Overall evaluation score for candidate quality based on skills, experience, interview performance, and cultural fit assessment.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter a score from 0 to 100 to rate the candidate&apos;s overall suitability for the role.</inlineHelpText>
+    <label>Candidate Score</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

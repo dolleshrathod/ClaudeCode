@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email__c</fullName>
+    <description>Primary email address for candidate communication and correspondence throughout the recruitment process.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the candidate&apos;s primary email address for all recruitment communications.</inlineHelpText>
+    <label>Email</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Candidate_Pool_Queue</fullName>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>noreply@hrsuit.com</email>
+    <name>Candidate Pool Queue</name>
+    <queueMembers>
+        <users>
+            <user>epic.b52fba69df72@orgfarm.salesforce.com</user>
+        </users>
+    </queueMembers>
+    <queueSobjects>
+        <sobjectType>Candidate__c</sobjectType>
+    </queueSobjects>
+</Queue>

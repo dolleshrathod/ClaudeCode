@@ -1,0 +1,11 @@
+Name,Employee_ID__c,Manager__c,Candidate__c,Status__c,Department__c,Joining_Date__c
+Emily Davis,EMP-001,,Emily Davis,Active,Human Resources,2026-04-15
+Michael Chen,EMP-002,Emily Davis,Michael Chen,Active,Analytics,2026-04-20
+Robert Wilson,EMP-003,Emily Davis,Robert Wilson,Active,Product Management,2026-05-01
+Sarah Johnson,EMP-004,Emily Davis,Sarah Johnson,Active,Marketing,2026-03-15
+Jennifer Martinez,EMP-005,Sarah Johnson,Jennifer Martinez,Active,Sales,2026-04-01
+David Anderson,EMP-006,Emily Davis,David Anderson,Resigned,Engineering,2026-02-10
+Lisa Thompson,EMP-007,Sarah Johnson,Lisa Thompson,Active,Operations,2026-03-20
+James Garcia,EMP-008,Emily Davis,James Garcia,Active,Finance,2026-05-05
+Maria Rodriguez,EMP-009,Sarah Johnson,Maria Rodriguez,Active,Customer Support,2026-04-10
+John Smith,EMP-010,Emily Davis,John Smith,Active,Engineering,2026-05-10

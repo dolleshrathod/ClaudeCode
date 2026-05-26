@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo__c</fullName>
+    <label>Demo</label>
+    <description>Lookup relationship to the Demo object.</description>
+    <inlineHelpText>Select the related Demo record.</inlineHelpText>
+    <type>Lookup</type>
+    <referenceTo>Demo__c</referenceTo>
+    <relationshipName>Related_Demo_Objects</relationshipName>
+    <relationshipLabel>Demo Objects</relationshipLabel>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <trackHistory>true</trackHistory>
+    <trackFeedHistory>true</trackFeedHistory>
+</CustomField>

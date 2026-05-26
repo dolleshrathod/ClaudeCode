@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Candidate__c-Experienced Layout</layout>
+        <recordType>Candidate__c.Experienced</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Candidate__c-Fresher Layout</layout>
+        <recordType>Candidate__c.Fresher</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Demo__c-Demo Layout</layout>
+    </layoutAssignments>
+</Profile>

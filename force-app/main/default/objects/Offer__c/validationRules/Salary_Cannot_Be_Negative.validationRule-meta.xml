@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Salary_Cannot_Be_Negative</fullName>
+    <active>true</active>
+    <description>Prevents saving an Offer with a negative Salary value.</description>
+    <errorConditionFormula>Salary__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Salary__c</errorDisplayField>
+    <errorMessage>Salary cannot be negative. Please enter a valid salary amount.</errorMessage>
+</ValidationRule>

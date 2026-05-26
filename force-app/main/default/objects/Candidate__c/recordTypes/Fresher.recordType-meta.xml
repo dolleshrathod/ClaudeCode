@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fresher</fullName>
+    <active>true</active>
+    <description>For fresh graduate candidates with no prior work experience</description>
+    <label>Fresher</label>
+    <picklistValues>
+        <picklist>Source__c</picklist>
+        <values>
+            <fullName>Campus Drive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Company Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Job Portal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LinkedIn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Walk-In</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Hired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interview Scheduled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Offered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Source__c</picklist>
+        <values>
+            <fullName>Careers Page</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>College Placement Cell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Glassdoor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indeed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LinkedIn Free</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LinkedIn Premium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monster</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Naukri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scheduled Walk-In</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>University Fair</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unscheduled Walk-In</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

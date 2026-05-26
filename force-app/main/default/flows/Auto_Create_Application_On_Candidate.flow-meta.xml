@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <apiVersion>66.0</apiVersion>
+    <description>When a Candidate__c is created with Status = New: looks up the Recruiter role, creates an Application__c (Status=Applied, date=Today), assigns the Candidate owner to the Recruiter, and emails the Recruiter. On any failure: routes Candidate to Candidate Pool Queue and logs an Error_Log__c record.</description>
+    <label>Auto Create Application On Candidate</label>
+    <processType>AutoLaunchedFlow</processType>
+
+    <!-- ============================================================
+         ACTION CALLS
+    ============================================================ -->
+    <actionCalls>
+        <name>Send_Email_To_Recruiter</name>
+        <label>Notify Recruiter of New Candidate</label>
+        <locationX>176</locationX>
+        <locationY>888</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Capture_DML_Fault</targetReference>
+        </faultConnector>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Get_Recruiter_User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>formulaEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>templateEmailBody</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+
+    <!-- ============================================================
+         ASSIGNMENTS
+    ============================================================ -->
+
+    <!-- No UserRole named Recruiter found -->
+    <assignments>
+        <name>Set_No_Role_Error</name>
+        <label>Set No Role Error Message</label>
+        <locationX>440</locationX>
+        <locationY>288</locationY>
+        <assignmentItems>
+            <assignToReference>varFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Auto_Create_Application_On_Candidate: No UserRole named Recruiter exists in this org. Candidate routed to Candidate Pool Queue.</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Candidate_Pool_Queue</targetReference>
+        </connector>
+    </assignments>
+
+    <!-- No active User in the Recruiter role -->
+    <assignments>
+        <name>Set_No_User_Error</name>
+        <label>Set No Active Recruiter Error Message</label>
+        <locationX>440</locationX>
+        <locationY>528</locationY>
+        <assignmentItems>
+            <assignToReference>varFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Auto_Create_Application_On_Candidate: No active User found with the Recruiter role. Candidate routed to Candidate Pool Queue.</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Candidate_Pool_Queue</targetReference>
+        </connector>
+    </assignments>
+
+    <!-- DML or action exception — captures Salesforce fault message -->
+    <assignments>
+        <name>Capture_DML_Fault</name>
+        <label>Capture Fault Message</label>
+        <locationX>440</locationX>
+        <locationY>768</locationY>
+        <assignmentItems>
+            <assignToReference>varFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Candidate_Pool_Queue</targetReference>
+        </connector>
+    </assignments>
+
+    <!-- ============================================================
+         DECISIONS
+    ============================================================ -->
+
+    <decisions>
+        <name>Decision_Role_Found</name>
+        <label>Recruiter Role Found?</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
+        <defaultConnector>
+            <targetReference>Set_No_Role_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No — Role Missing</defaultConnectorLabel>
+        <rules>
+            <name>Role_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Recruiter_Role.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Recruiter_User</targetReference>
+            </connector>
+            <label>Yes — Role Found</label>
+        </rules>
+    </decisions>
+
+    <decisions>
+        <name>Decision_User_Found</name>
+        <label>Recruiter User Found?</label>
+        <locationX>176</locationX>
+        <locationY>528</locationY>
+        <defaultConnector>
+            <targetReference>Set_No_User_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No — No Active Recruiter</defaultConnectorLabel>
+        <rules>
+            <name>User_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Recruiter_User.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Application</targetReference>
+            </connector>
+            <label>Yes — Recruiter Found</label>
+        </rules>
+    </decisions>
+
+    <!-- ============================================================
+         FORMULAS
+    ============================================================ -->
+
+    <formulas>
+        <name>formulaEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>"New Candidate Assigned: " &amp; {!$Record.Name}</expression>
+    </formulas>
+
+
+    <!-- ============================================================
+         RECORD CREATES
+    ============================================================ -->
+
+    <recordCreates>
+        <name>Create_Application</name>
+        <label>Create Application Record</label>
+        <locationX>176</locationX>
+        <locationY>648</locationY>
+        <connector>
+            <targetReference>Update_Candidate_Owner</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Capture_DML_Fault</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Candidate__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Job_Position__c</field>
+            <value>
+                <elementReference>$Record.Desired_Position__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Application_Stage__c</field>
+            <value>
+                <stringValue>Applied</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Applied_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+
+    <recordCreates>
+        <name>Create_Error_Log</name>
+        <label>Log Error Record</label>
+        <locationX>176</locationX>
+        <locationY>1248</locationY>
+        <inputAssignments>
+            <field>Error_Message__c</field>
+            <value>
+                <elementReference>varFaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Related_Candidate__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Flow_Name__c</field>
+            <value>
+                <stringValue>Auto_Create_Application_On_Candidate</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+
+    <!-- ============================================================
+         RECORD LOOKUPS
+    ============================================================ -->
+
+    <recordLookups>
+        <name>Get_Recruiter_Role</name>
+        <label>Get Recruiter Role</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <connector>
+            <targetReference>Decision_Role_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Recruiter</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>UserRole</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <recordLookups>
+        <name>Get_Recruiter_User</name>
+        <label>Get Recruiter User</label>
+        <locationX>176</locationX>
+        <locationY>408</locationY>
+        <connector>
+            <targetReference>Decision_User_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>UserRoleId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Recruiter_Role.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <recordLookups>
+        <name>Get_Candidate_Pool_Queue</name>
+        <label>Get Candidate Pool Queue</label>
+        <locationX>176</locationX>
+        <locationY>1008</locationY>
+        <connector>
+            <targetReference>Assign_Candidate_To_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Candidate Pool Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+
+    <!-- ============================================================
+         RECORD UPDATES
+    ============================================================ -->
+
+    <recordUpdates>
+        <name>Update_Candidate_Owner</name>
+        <label>Assign Candidate to Recruiter</label>
+        <locationX>176</locationX>
+        <locationY>768</locationY>
+        <connector>
+            <targetReference>Send_Email_To_Recruiter</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Capture_DML_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Recruiter_User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Candidate__c</object>
+    </recordUpdates>
+
+    <recordUpdates>
+        <name>Assign_Candidate_To_Queue</name>
+        <label>Assign Candidate to Pool Queue</label>
+        <locationX>176</locationX>
+        <locationY>1128</locationY>
+        <connector>
+            <targetReference>Create_Error_Log</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Candidate_Pool_Queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Candidate__c</object>
+    </recordUpdates>
+
+    <!-- ============================================================
+         START
+    ============================================================ -->
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Get_Recruiter_Role</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </filters>
+        <object>Candidate__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+
+    <!-- ============================================================
+         TEXT TEMPLATES — multi-line email body with merge fields
+    ============================================================ -->
+    <textTemplates>
+        <name>templateEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Get_Recruiter_User.Name},
+
+A new candidate has been assigned to you in the HR Onboarding system.
+
+Candidate: {!$Record.Name}
+Application Status: Applied
+Application Date: {!$Flow.CurrentDate}
+
+Please log in to Salesforce to review and take next steps.
+
+This is an automated notification from the HR Onboarding system.</text>
+    </textTemplates>
+
+    <!-- ============================================================
+         VARIABLES
+    ============================================================ -->
+    <variables>
+        <name>varFaultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+
+    <status>Active</status>
+
+</Flow>
